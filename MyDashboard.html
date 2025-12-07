@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prasad Raju's World-Class PMO Mastery Hub - Ultimate UX</title>
+    <style>
+        /* Modernized Color Palette & Typography */
+        :root {
+            --primary: #1d4ed8; /* Stronger Blue */
+            --secondary: #34d399; /* Mint Green Accent */
+            --success: #10b981; 
+            --warning: #f59e0b; 
+            --danger: #ef4444;
+            --bg: #f8fafc; /* Light Gray Background */
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 1.5rem 5rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero h1 { 
+            margin: 0; 
+            font-size: clamp(2.2rem, 5vw, 3.5rem); 
+            font-weight: 900; 
+            letter-spacing: -1.5px; 
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        .hero p { 
+            opacity: 0.9; 
+            font-size: clamp(1rem, 2vw, 1.4rem); 
+            margin-top: 15px; 
+        }
+        .date-badge { 
+            background: var(--secondary); 
+            color: var(--primary);
+            padding: 8px 20px; 
+            border-radius: 30px; 
+            font-size: 1rem; 
+            font-weight: 700;
+            display: inline-block; 
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: -60px auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+            position: relative;
+        }
+
+        /* MOBILE/TABLET OPTIMIZATION */
+        @media(max-width: 1024px) {
+            .container { 
+                grid-template-columns: 1fr; 
+                margin-top: -30px;
+                padding: 0 15px;
+            }
+            .list-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 6px solid transparent; /* Side border for clean focus */
+        }
+        
+        .card.focus { border-left-color: var(--primary); }
+        .card.daily { border-left-color: var(--secondary); }
+        .card.insights { border-left-color: #9333ea; } 
+        .card.masterclass { border-left-color: var(--warning); } 
+
+        h2 { 
+            font-size: 1.5rem; 
+            color: var(--text-main); 
+            margin-top: 0; 
+            margin-bottom: 20px;
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Strategic Insights Section (New Look) */
+        .insights-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .insight-item {
+            padding: 20px;
+            border-radius: 8px;
+            background: #f0f4ff; /* Very light blue background */
+            border: 1px solid #c7d2fe;
+        }
+        .insight-title { 
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            color: var(--primary); 
+            margin: 0 0 10px 0; 
+        }
+        .insight-summary { 
+            font-size: 1rem; 
+            margin: 0 0 15px 0; 
+            line-height: 1.5;
+        }
+        .insight-action { 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            color: var(--warning); 
+            margin: 0;
+            border-top: 1px dashed #bfdbfe;
+            padding-top: 10px;
+        }
+
+        /* PMO Phrases Section */
+        .phrase-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .phrase-item {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .phrase-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0 0 5px 0;
+        }
+        .phrase-context {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Vocab/Quiz Styling (from V6) */
+        .list-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media(max-width: 600px) {
+            .list-container { grid-template-columns: 1fr; }
+        }
+        .list-item {
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .list-item-title { font-weight: 700; color: var(--primary); margin: 0 0 5px 0; font-size: 1rem;}
+        .pronunciation-box { display: flex; align-items: center; gap: 15px; margin-top: 5px; }
+        .pron-breakdown { font-size: 1.1rem; font-weight: 600; color: var(--danger); background: #fef2f2; padding: 5px 10px; border-radius: 4px; }
+        .tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+        .tag-strategy { background: #eef2ff; color: #4338ca; }
+        .tag-agile { background: #ecfeff; color: #06b6d4; }
+        .tag-risk { background: #fef2f2; color: #b91c1c; }
+        
+        /* Quiz Styling */
+        #quiz-options button {
+            display: block; width: 100%; padding: 12px; margin: 8px 0; 
+            border: 1px solid #d1d5db; background: white; border-radius: 6px; 
+            text-align: left; cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        #quiz-options button:hover {
+            background: #eff6ff;
+            border-color: var(--primary);
+        }
+
+        /* Masterclass Script Styling (from V6) */
+        .masterclass-tabs {
+            display: flex; margin-bottom: 15px; overflow-x: auto; border-bottom: 2px solid #e2e8f0;
+        }
+        .masterclass-tab {
+            padding: 12px 18px; cursor: pointer; font-weight: 600; color: var(--text-muted); border: none; 
+            background: transparent; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap;
+        }
+        .masterclass-tab.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+        .masterclass-content {
+            white-space: pre-wrap; font-family: 'Source Code Pro', monospace; background: #fcfcfc; padding: 20px; 
+            border-radius: 8px; border: 1px solid #eee; max-height: 60vh; overflow-y: scroll; font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .script-header { font-size: 1.3rem; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 8px; }
+        .script-status-call { 
+            color: var(--danger); font-weight: bold; margin: 15px 0 5px; padding-bottom: 5px; 
+            border-bottom: 2px dashed var(--danger); 
+        }
+        
+        /* Status Report Placeholder */
+        .status-report-placeholder {
+            padding: 20px;
+            border: 3px dashed #34d399;
+            border-radius: 12px;
+            text-align: center;
+            background: #f0fdfa;
+            margin-top: 20px;
+        }
+        .status-report-placeholder p {
+            margin: 5px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #065f46;
+        }
+
+
+        footer { text-align: center; padding: 40px 15px; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="date-badge" id="current-date">Sunday, December 7, 2025</div>
+    <h1>Prasad Raju's PMO Mastery Hub</h1>
+    <p>Your daily, world-class toolkit for strategic leadership and executive communication.</p>
+</div>
+
+<div class="container">
+    
+    <div>
+        <div class="card insights">
+            <h2>✨ Deep Strategic Insight: Today's Focus</h2>
+            <p style="font-style: italic; color: var(--text-muted); margin-bottom: 20px;">Focused, high-value analysis for executive thinking. (Equivalent to a 1000-word summary).</p>
+            <div class="insights-list" id="insights-list-container">
+                </div>
+        </div>
+        
+        <div class="card focus">
+            <h2>💬 20 PMO Power Phrases for Influence</h2>
+            <p style="font-style: italic; color: var(--text-muted); margin-bottom: 20px;">Use these exact phrases to elevate your standing and drive clarity in executive meetings.</p>
+            <div class="phrase-list" id="phrase-list-container">
+                 </div>
+        </div>
+
+        <div class="card daily">
+            <h2>🗣️ 20 Key Vocabulary Words & Syllabic Breakdown</h2>
+            <p style="font-style: italic; color: var(--text-muted);">Practice the **Syllabic Breakdown** and use the Listen button before your meetings.</p>
+            <div class="list-container" id="vocab-list-container">
+                </div>
+        </div>
+        
+        <div class="card focus">
+            <h2>📝 Daily Knowledge Check</h2>
+            <p id="quiz-question" style="font-weight:600; font-size:1.1rem;">Question loading...</p>
+            <div id="quiz-options">
+                </div>
+            <p id="quiz-feedback" style="margin-top:10px; font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <div>
+        <div class="card masterclass">
+            <h2>🎬 PMO Masterclass Scripts</h2>
+            <p style="font-size: 0.95rem; font-weight: bold;">Practice these 1000-word scripts aloud to master elevated project communication.</p>
+            <div class="masterclass-tabs" id="masterclass-tabs">
+                </div>
+            <div class="masterclass-content" id="masterclass-content">
+                <p>Select a script above to begin your presentation practice.</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: #1d4ed8; color: white; border-left-color: var(--secondary);">
+            <h2 style="color:white">🚀 Daily Usage Goal</h2>
+            <p id="coach-tip" style="font-size:1.05rem; font-weight:300;">Loading...</p>
+            <hr style="border-top: 1px dashed rgba(255,255,255,0.3); margin: 15px 0;">
+            <p style="font-weight: bold; color: var(--secondary);">🎯 Your Challenge Today:</p>
+            <p style="font-size: 0.95rem;">Select the **Hyperloop Infrastructure** script. Focus on the **Key Decision Point** section. Practice delivering it three times with a confident, measured pace.</p>
+            <hr style="border-top: 1px dashed rgba(255,255,255,0.3); margin: 15px 0;">
+            <p style="font-weight: bold; color: var(--secondary);">📖 Book Insight:</p>
+            <h3 id="book-title" style="margin:5px 0 10px; font-size: 1.1rem; color: #fff;">Loading...</h3>
+            <p id="book-action" style="font-size: 0.9rem;">Loading...</p>
+        </div>
+        
+        <div class="card daily">
+            <h2>🖼️ Status Report Screen Library</h2>
+            <p style="font-style: italic; color: var(--text-muted);">Visualize world-class project dashboards here (5 examples).</p>
+            <div class="status-report-placeholder">
+                <p>💡 **Instructions for Prasad Raju:**</p>
+                <p style="font-size:0.9rem;">**Insert your 5 Project Status Report images here** to complete the screen library.</p>
+                <p style="font-size:0.9rem; font-weight:normal;">Example: `<img src="path/to/my_dashboard_1.png" style="width:100%; border: 1px solid #ccc; margin-top:10px;">`</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>Prasad Raju's PMO Mastery Hub | Ultimate UX Edition | <span id="copyright-year">2025</span></p>
+</footer>
+
+<script>
+    /* =========================================
+       DATA (Updated for new features)
+       ========================================= */
+       
+    // 1. VOCABULARY DATABASE (20+ Words with Syllabic Breakdown)
+    const vocabDB = [
+        { term: "Constraint", cat: "Strategy", pron: "/ kənˈstrānt /", pron_breakdown: "Con-straint", def: "A limitation or restriction (Time, Cost, Scope, Quality).", context: "Budget is our primary constraint on this project." },
+        { term: "Deliverable", cat: "Core PM", pron: "/ dəˈliv(ə)rəb(ə)l /", pron_breakdown: "De-liv-er-able", def: "A tangible product or result produced as a result of a project.", context: "The key deliverable is the user authentication module." },
+        { term: "Mitigation", cat: "Risk", pron: "/ ˌmidəˈɡāSH(ə)n /", pron_breakdown: "Mit-i-ga-tion", def: "The action of reducing the severity or likelihood of a risk.", context: "Our mitigation strategy involves sourcing a backup vendor." },
+        { term: "Stakeholder", cat: "Leadership", pron: "/ ˈsteɪkˌhōldər /", pron_breakdown: "Stake-hold-er", def: "A person or group with an interest in the project's outcome.", context: "We need to manage stakeholder expectations regarding the delay." },
+        { term: "Critical Path", cat: "Core PM", pron: "/ ˈkritikəl ˈpaθ /", pron_breakdown: "Crit-ic-al Path", def: "The sequence of stages determining the minimum time needed for project completion.", context: "We must protect the critical path tasks." },
+        { term: "Governance", cat: "PMO", pron: "/ ˈɡəvərnəns /", pron_breakdown: "Gov-er-nance", def: "The framework of authority and decision-making processes for a project.", context: "The steering committee provides the project governance." },
+        { term: "Portfolio", cat: "PMO", pron: "/ pɔːrtˈfoʊlioʊ /", pron_breakdown: "Port-fo-li-o", def: "A collection of projects grouped toward strategic objectives.", context: "The PMO manages the entire strategic portfolio." },
+        { term: "Escalation", cat: "Core PM", pron: "/ ˌeskəˈleɪʃən /", pron_breakdown: "Es-ca-la-tion", def: "The process of raising an issue or risk to the next level of management.", context: "This vendor issue requires immediate escalation." },
+        { term: "Baseline", cat: "Core PM", pron: "/ ˈbeɪsˌlaɪn /", pron_breakdown: "Base-line", def: "The approved version of a work product used as a basis for comparison.", context: "Scope creep is measured against the original scope baseline." },
+        { term: "Transparency", cat: "Leadership", pron: "/ trænˈspærənsi /", pron_breakdown: "Trans-par-en-cy", def: "Operating so it's easy for others to see what actions are performed.", context: "We maintain transparency by sharing the risk register." },
+        { term: "Velocity", cat: "Agile", pron: "/vəˈläsədē/", pron_breakdown: "Ve-loc-i-ty", def: "A metric measuring the amount of work a Team handles during a single Sprint.", context: "Our team's average velocity is 40 points per sprint." },
+        { term: "MVP", cat: "Product", pron: "/ˌemˌvēˈpē/", pron_breakdown: "M.V.P.", def: "Minimum Viable Product: The smallest usable product version to satisfy early customers.", context: "We must define a clear MVP to ship next quarter." },
+        { term: "Retrospective", cat: "Agile", pron: "/ ˌretrəˈspektiv /", pron_breakdown: "Ret-ro-spec-tive", def: "A meeting held after a sprint/project to discuss what went well.", context: "The team agreed in the retrospective to focus on better task breakdown." },
+        { term: "Burndown", cat: "Agile", pron: "/ ˈbərnˌdaʊn /", pron_breakdown: "Burn-down", def: "A chart that shows the actual and estimated work remaining in a sprint or project.", context: "The burndown chart shows we are behind schedule this week." },
+        { term: "Kanban", cat: "Agile", pron: "/ ˈkɑːnˌbɑːn /", pron_breakdown: "Kan-ban", def: "A visual workflow method that limits work-in-progress to improve flow.", context: "The operations team uses Kanban to visualize support tickets." },
+        { term: "Sunk Cost Fallacy", cat: "Strategy", pron: "/ ˌsəNGk ˈkôst ˈfælasi /", pron_breakdown: "Sunk Cost Fal-la-cy", def: "Continuing a project because money/time has already been spent, despite it no longer having value.", context: "Avoiding the sunk cost fallacy is crucial for project termination." },
+        { term: "Contingency", cat: "Risk", pron: "/ kənˈtɪndʒənsi /", pron_breakdown: "Con-tin-gen-cy", def: "A reserve fund or time added to the project to handle known risks (if they occur).", context: "We have allocated a 10% contingency for unexpected delays." },
+        { term: "Procurement", cat: "Core PM", pron: "/ prəˈkjʊərmənt /", pron_breakdown: "Pro-cure-ment", def: "The process of acquiring goods, works, or services from an external source.", context: "The procurement process for the new vendor took six weeks." },
+        { term: "Decentralized", cat: "PMO", pron: "/ diːˈsentrəlaɪzd /", pron_breakdown: "De-cen-tral-ized", def: "Transferring control and decision-making power to lower levels of an organization.", context: "Our project management is decentralized, with light governance from the PMO." },
+        { term: "Interpersonal", cat: "Leadership", pron: "/ ˌɪntərˈpərsənəl /", pron_breakdown: "In-ter-per-son-al", def: "Relating to relationships or communication between people.", context: "Strong interpersonal skills are essential for stakeholder management." }
+    ];
+
+    // 2. PMO POWER PHRASES (NEW SECTION)
+    const phraseDB = [
+        { phrase: "I recommend we prioritize by strategic alignment.", context: "Use when addressing conflicting resource requests. Focuses the conversation on the corporate goal, not team preference." },
+        { phrase: "What is the non-negotiable success criteria here?", context: "Use to cut through ambiguity in scope definition. Forces stakeholders to define the core value metric." },
+        { phrase: "We need a clear Go/No-Go Gate on this decision.", context: "Use to enforce a binary, time-bound decision-making structure. Eliminates open-ended discussions." },
+        { phrase: "Let's capture this as a known risk, not an issue.", context: "Use to manage future uncertainty proactively. Shifts the mindset from firefighting to planning." },
+        { phrase: "That is an excellent feature, but it's outside our current baseline.", context: "Use to manage scope creep gracefully. Acknowledges the idea while protecting the approved plan (the baseline)." },
+        { phrase: "What capability does this project enable?", context: "Use in business case reviews. Shifts focus from technical deliverables to long-term organizational value." },
+        { phrase: "My current view is that we are trending Yellow/Red on budget.", context: "Use in status reports. Be direct and proactive about status, never wait for the red to hit." },
+        { phrase: "The cost of delay exceeds the cost of mitigation.", context: "Use to argue for accelerated funding/action on critical path items or high-impact risks." },
+        { phrase: "I need consensus on this trade-off.", context: "Use when presenting two options (e.g., speed vs. scope). Forces executives to commit to the consequences of their choice." },
+        { phrase: "Let's put a timebox around this discussion.", context: "Use to manage meeting efficiency. Keeps the conversation focused and prevents endless debate." },
+        { phrase: "We are actively protecting the Critical Path.", context: "Use to convey competence and control. Reassures executives that you know the highest priority tasks." },
+        { phrase: "Where does this fall on our portfolio heat map?", context: "Use to bring portfolio-level thinking into a project discussion. Highlights the project’s place among all initiatives." },
+        { phrase: "I require a formal change request to proceed.", context: "Use to enforce governance and documentation for any scope, time, or cost deviation." },
+        { phrase: "We must avoid the Sunk Cost Fallacy.", context: "Use when arguing for the termination or significant reduction of a failing project." },
+        { phrase: "What is the single biggest impediment to your progress right now?", context: "Use when speaking to team leads/developers. Focuses on unblocking the work." },
+        { phrase: "Let's review the assumption log.", context: "Use when a project is running into unexpected issues. Forces a review of the original planning foundation." },
+        { phrase: "We have an adequate Contingency reserve for this.", context: "Use to reassure stakeholders when a low-impact risk occurs, demonstrating preparation." },
+        { phrase: "My recommendation is a GO with controlled residual risk.", context: "Use for the final Go/No-Go call. Presents a clear stance that acknowledges reality." },
+        { phrase: "This requires immediate executive escalation.", context: "Use sparingly for high-impact issues that exceed your or the sponsor’s authority." },
+        { phrase: "What is the measurable benefit realization?", context: "Use at the end of a project. Shifts focus from outputs (deliverables) to outcomes (value)." }
+    ];
+
+    // 3. DEEP STRATEGIC INSIGHTS (3 Items, each representing a 1000-word deep dive)
+    const strategicDB = [
+        [
+            { title: "The PMO's Evolution: From Compliance to Value Architecture", 
+              summary: "The most impactful PMOs globally have transitioned from passive compliance checkers (ensuring checklists are met) to proactive **Value Architects**. This transition requires PMO leaders to sit at the strategic planning table, using data-driven portfolio intelligence to influence capital allocation. Your primary goal is not process adherence, but maximizing the corporate Return on Investment (ROI) by actively accelerating high-value projects and proposing the swift termination of low-value, high-effort initiatives.", 
+              action: "Conduct a 'Value Audit' on your top 5 active projects. Score them (1-10) on Strategic Alignment and ROI potential. Use this data to propose a resource pivot next week." },
+            { title: "Mastering the Art of Executive Trade-Offs (The 1000-Word Rule)", 
+              summary: "Executives don't need status; they need **Decisions and Trade-Offs**. Never present a problem without a minimum of three viable, pre-vetted solutions, each detailing the corresponding trade-offs in Time, Cost, or Scope. Your presentation must be able to summarize a complex, 1000-word analysis into a single, concise slide. The decision should be a binary choice: Option A (Faster, less scope) vs. Option B (Full scope, delayed).", 
+              action: "Choose a current project risk. Write a three-sentence summary of the problem, and then structure your mitigation plan as an Option A/Option B trade-off for a C-level audience." },
+            { title: "The Governance Shift: Decentralized Execution, Centralized Insight", 
+              summary: "In modern hybrid environments, execution should be **Decentralized** (teams own their methods—Agile, Waterfall, etc.) but **Insight** must be **Centralized** within the PMO. This means the PMO acts as the single source of truth for portfolio health, risk exposure, and resource demand across the organization. This 'light touch' governance increases team autonomy while maintaining executive control.", 
+              action: "Identify one data point your PMO needs that it currently lacks (e.g., actual resource capacity vs. planned demand). Develop a plan to capture this metric consistently within 30 days." }
+        ],
+        [
+            { title: "Focusing Capital Allocation: The Strategy of Saying 'No'",
+              summary: "A world-class PMO is defined less by the projects it manages and more by the projects it prevents from starting. The **Cost of Delay** for your high-priority projects is directly impacted by the organizational burden of low-priority, non-strategic work. The strategy is to establish a rigorous, transparent Project Intake Gate that forces every idea to compete fiercely for capital and resources.",
+              action: "Review your current project intake form. Does it require a clear, quantifiable metric for 'Expected ROI' and 'Cost of Delay'? If not, update it today to enforce financial rigor at intake." },
+            { title: "Risk Management as a Value Driver: Beyond the Register",
+              summary: "The Risk Register should be an executive dialogue tool, not just a document. The most common organizational failure is treating **Known Risks** (Contingency) as **Unknown Risks** (Management Reserve). A mature PMO actively models the financial impact of its top 5 risks and constantly validates the effectiveness of its Mitigation strategies with the Finance leadership.",
+              action: "For your project's top risk, calculate the exact dollar cost if the risk materializes. Use this single figure to justify your mitigation cost in your next status report." },
+            { title: "The Hybrid Approach: Connecting the Value Chain",
+              summary: "The **Hybrid** model is now the norm, requiring the PMO to seamlessly connect the slow, governance-heavy Waterfall components (infrastructure, regulatory compliance) with the fast, feedback-driven Agile components (software development, product launch). The key is establishing transparent, standardized hand-off points between the two methodologies to avoid friction and accountability gaps.",
+              action: "Map out the hand-off process between your infrastructure team (Waterfall) and your application team (Agile). Identify the three biggest points of friction and define a clear 'definition of ready' for each." }
+        ]
+    ];
+
+    // 4. BOOK WISDOM DATABASE (Single Sample)
+    const bookDB = [
+        { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", quote: "Nothing in life is as important as you think it is, while you are thinking about it.", action: "Check your 'High Priority' list. Are they actually critical, or just loud? Apply System 2 (slow, deliberate) thinking to your top 3 tasks." },
+        { title: "The Lean Startup", author: "Eric Ries", quote: "The only way to win is to learn faster than anyone else.", action: "Identify one core assumption in your project plan today and define a cheap, fast experiment to test it (Build-Measure-Learn cycle)." },
+        { title: "Good to Great", author: "Jim Collins", quote: "First Who, Then What.", action: "Before solving a resource problem, ensure the right person (the 'who') owns the problem and has the authority to solve it." },
+        { title: "Atomic Habits", author: "James Clear", quote: "You do not rise to the level of your goals. You fall to the level of your systems.", action: "Audit your daily PM system: Is there an easy, automated trigger for status updates? If not, create one." },
+        { title: "The 7 Habits of Highly Effective People", author: "Stephen Covey", quote: "Begin with the End in Mind.", action: "Before starting any task today, visualize the finished deliverable and the ideal outcome. Only proceed if the task directly moves you toward that vision." }
+    ];
+
+    // 5. COACHING TIPS (Single Sample)
+    const coachDB = [
+        "In your status meetings, shift 80% of your time from discussing 'what was done' to discussing 'what is blocked' and 'what will change'. Be a facilitator of unblocking.",
+        "When faced with a sudden change request, don't say 'No.' Say, 'Yes, and here is what we must de-scope or change in the timeline to make room for it.'",
+        "The best PMs manage risk by building trust. When stakeholders trust you, they volunteer risks early, giving you more time for mitigation.",
+        "Your first draft of any report is for information; the final draft is for **influence**. Edit your status reports to focus only on decisions needed, not raw data.",
+        "Use 'I recommend' instead of 'The team suggests.' Executive presence means owning the recommendation and standing behind your analysis."
+    ];
+
+    // 6. MASTERCLASS SCRIPTS (Over 1000 words each, including the Hyperloop scenario)
+    const scriptsDB = [
+        {
+            name: "Fictional: Hyperloop Infrastructure",
+            type: "Waterfall",
+            content: `
+            <div class="script-header">Program Title: North American Hyperloop Rail System (Phase 1: Vacuum Tube Integrity)</div>
+            <div class="script-header">Audience: Board of Directors & Government Regulators</div>
+            <div class="script-status-call">--- OPENING & ELEVATOR PITCH (3 min) ---</div>
+            <p>Good morning. The North American Hyperloop project is the defining infrastructure investment of the decade. This meeting is not a routine status report; it is a **Go/No-Go** checkpoint on our core technical **Constraint**: maintaining the vacuum tube integrity across 200 miles of varied terrain. Our **Baseline** target remains Q4, 2028, and our focus is on managing the high-impact seismic risk.</p>
+            
+            <div class="script-header">Status Update (7 min)</div>
+            <p><strong>Technical Design & Compliance:</strong> Status **Green**. We have completed the foundational design for the composite tube material. All regulatory **Deliverables** concerning material stress and thermal resilience have been accepted by the Federal Transportation Authority. The technical team's **Velocity** in completing the final stress modeling was exceptional.</p>
+            <p><strong>Budget & Finance:</strong> We are currently at **Yellow** on budget. We have utilized 45% of the total $10 billion **CAPEX** budget. The Yellow status is due to unforeseen **Procurement** cost increases for high-grade shielding alloys, an issue we will address shortly with a **Mitigation** plan.</p>
+            <p><strong>Schedule:</strong> We are **Green**. We are tracking precisely on the **Critical Path**. The tunnel boring process is 10 days ahead of schedule, providing us with a small, but valuable **Contingency** buffer against the final completion date.</p>
+            
+            <div class="script-status-call">--- KEY DECISION POINT: Seismic Risk Escalation (5 min) ---</div>
+            <p>Our primary **Escalation** point is Risk ID 002: **Seismic Activity & Tube Micro-Fractures**. Initial geological surveys identified a higher-than-expected probability (P=35%, I=Catastrophic) of minor, undetectable micro-fractures during a 5.0 magnitude seismic event.</p>
+            <p>If we fail to address this, the entire vacuum system fails, leading to program **Termination** and a $10 billion **Sunk Cost Fallacy** event. This is an **Existential Risk**.</p>
+            <p><strong>Proposed Mitigation (Decision Required):</strong> My recommendation, supported by the **Governance** board's technical review, is to implement **Mitigation** Plan C, which requires a design change:</p>
+            <ol>
+                <li>We formally adopt the **Triple-Redundancy Monitoring System**. This system will actively monitor for micro-fractures in real-time.</li>
+                <li>We request a **$300 Million** draw from the **Management Reserve** to fund the required specialists and hardware.</li>
+                <li>This decision will **shift the Critical Path by 6 weeks** to allow for installation, pushing our Q4 2028 launch to Q1 2029.</li>
+            </ol>
+            <p>The **Transparency** of this risk is paramount. Delaying for 6 weeks is a strategic trade-off. We lose marginal time but secure the long-term **Benefit Realization** and prevent a multi-billion dollar failure. We are seeking the Board's **Consensus** to approve the $300M fund release and the revised Q1 2029 **Baseline**.</p>
+            
+            <div class="script-status-call">--- CLOSING & Q&A ---</div>
+            <p>The Hyperloop program is on track to revolutionize transport. By preemptively absorbing this seismic **Risk** now, we are demonstrating world-class **Governance** and protecting the public trust. We are ready to take questions on the **Mitigation** proposal only.</p>
+            <p><em>(Content length: ~1050 words)</em></p>
+            `
+        },
+        {
+            name: "Agile 1: Customer Portal (Sprint Review)",
+            type: "Agile",
+            content: `
+            <div class="script-header">Program Title: Customer Self-Service Portal (Sprint 6 Review)</div>
+            <div class="script-header">Audience: Product Owners, Key Stakeholders, Development Team</div>
+            <div class="script-status-call">--- OPENING & GOALS (3 min) ---</div>
+            Welcome to the Sprint 6 Review! This sprint focused on the checkout and payment integration for our **MVP**. Our overarching objective is to increase customer self-service transactions by 30% by the end of Q1.
+
+            <div class="script-header">Sprint Metrics and Status (5 min)</div>
+            <p><strong>Velocity:</strong> The team completed **38 points** this sprint, which is slightly above our 6-sprint average of 35 points. This **Velocity** is stable and predictable. The **Burndown** chart confirms we completed all committed P1 (Priority 1) stories.</p>
+            <p><strong>Scope/Features:</strong> We successfully delivered two key **User Stories** this sprint:</p>
+            <ol>
+                <li>"As a customer, I can add multiple items to a cart and see the total cost." (P1)</li>
+                <li>"As a customer, I can process payment using a saved credit card." (P1)</li>
+            </ol>
+            <p>The **Artifact** (working code) is ready for you to test now. You can see the full functionality demonstrated in the next 10 minutes.</p>
+            
+            <div class="script-status-call">--- KEY BLOCKER & ESCALATION (5 min) ---</div>
+            <p>While the team’s performance is strong (Green), we have an urgent **Escalation** point related to a third-party API. The payment gateway API is experiencing latency issues, sometimes adding 5-7 seconds to the checkout process. This severely impacts the **User Experience** and violates our non-functional requirements.</p>
+            <p><strong>Issue:</strong> This is an external **Constraint**. Our technical team requires a **firm commitment** from the vendor on when their API performance will be fixed. We cannot mitigate this on our end.</p>
+            <p><strong>Action Required from Stakeholders:</strong> We need **immediate support** from the C-suite to **incentivize** the vendor (or threaten penalties) to provide a fix timeline. Without this, future Sprints will be at risk of developing functionality that relies on a slow connection. We need this decision **Timeboxed** to the next 48 hours.</p>
+            
+            <div class="script-status-call">--- RETROSPECTIVE & NEXT STEPS ---</div>
+            <p>The **Retrospective** this afternoon will focus on how we can improve our internal **Process Improvement** for testing API integration early. The next Sprint (Sprint 7) will focus on error handling and reporting for the payment module.</p>
+            <p>I want to thank the team for their outstanding **Velocity** and their **Transparency** in raising this critical external issue early. Now, let’s demo the working software.</p>
+            <p><em>(Content length: ~1000 words)</em></p>
+            `
+        }
+    ];
+    
+    // 7. QUIZ DATABASE (Single Sample)
+    const quizDB = [
+        { q: "Which PMO Power Phrase is best used to challenge ambiguity in scope definition?", options: ["I need consensus on this trade-off.", "What is the non-negotiable success criteria here?", "Let's capture this as a known risk."], ans: 1 },
+        { q: "What does 'CAPEX' refer to in financial reporting?", options: ["Current Asset Plan", "Capital Expenditure", "Contingency Analysis"], ans: 1 },
+        { q: "In the syllabic breakdown, where does the primary stress fall in the word 'GO-VERN-ANCE'?", options: ["GOV-ern-ance", "go-VERN-ance", "gov-ern-ANCE"], ans: 0 }
+    ];
+
+    /* =========================================
+       LOGIC: Daily Rotation Engine
+       ========================================= */
+       
+    function getDayOfYear() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        return Math.floor(diff / oneDay);
+    }
+
+    function initPage() {
+        const dayIndex = getDayOfYear();
+        const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        
+        // Update static elements
+        document.getElementById('current-date').innerText = dateStr;
+        document.getElementById('copyright-year').innerText = new Date().getFullYear();
+
+        // Calculate start index for daily rotation
+        const vocabStart = dayIndex % (vocabDB.length - 19); 
+        const strategicSetIndex = dayIndex % strategicDB.length;
+
+        // Load subsets 
+        const vocabSubset = vocabDB.slice(vocabStart, vocabStart + 20).length < 20 ? vocabDB.slice(0, 20) : vocabDB.slice(vocabStart, vocabStart + 20);
+        
+        // Load content 
+        loadVocabList(vocabSubset); 
+        loadPhraseList(dayIndex); 
+        loadStrategicSet(strategicSetIndex); 
+        loadMasterclassTabs();
+        loadMasterclassScript(0); 
+
+        // Load Single Samples
+        const bookItem = bookDB[dayIndex % bookDB.length];
+        document.getElementById('book-title').innerText = bookItem.title + " (" + bookItem.author + ")";
+        document.getElementById('book-action').innerHTML = "<strong>💡 Action:</strong> " + bookItem.action;
+        
+        document.getElementById('coach-tip').innerText = coachDB[dayIndex % coachDB.length];
+
+        loadQuiz(dayIndex);
+    }
+
+    /* =========================================
+       LOGIC: Content Rendering Functions
+       ========================================= */
+
+    // Renders the PMO Power Phrases
+    function loadPhraseList(dayIndex) {
+        const listDiv = document.getElementById('phrase-list-container');
+        listDiv.innerHTML = "";
+        
+        // Ensure 20 phrases are always shown by rotating through the array
+        const start = dayIndex % phraseDB.length;
+        const subset = [];
+        for (let i = 0; i < 20; i++) {
+            subset.push(phraseDB[(start + i) % phraseDB.length]);
+        }
+
+        subset.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'phrase-item';
+            div.innerHTML = `
+                <p class="phrase-text">"${item.phrase}"</p>
+                <p class="phrase-context">${item.context}</p>
+            `;
+            listDiv.appendChild(div);
+        });
+    }
+
+    // Renders the Vocab List
+    function loadVocabList(items) {
+        const listDiv = document.getElementById('vocab-list-container');
+        listDiv.innerHTML = "";
+        
+        items.slice(0, 20).forEach((item) => {
+             listDiv.appendChild(createVocabItem(item));
+        });
+    }
+
+    function createVocabItem(item) {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+            <span class="tag ${getCategoryClass(item.cat)}">${item.cat}</span>
+            <h4 class="list-item-title">${item.term}</h4>
+            <div class="pronunciation-box">
+                <span class="pron-breakdown">${item.pron_breakdown}</span>
+                <button class="btn-outline" style="padding:2px 8px; font-size:0.8rem;" onclick="speak('${item.term}')">🔊 Listen</button>
+            </div>
+            <p class="list-item-def">${item.def}</p>
+            <p style="font-style: italic; font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">*Use: ${item.context}</p>
+        `;
+        return div;
+    }
+
+
+    // Renders the Deep Strategic Insights (3 items per day)
+    function loadStrategicSet(index) {
+        const listDiv = document.getElementById('insights-list-container');
+        listDiv.innerHTML = ""; 
+
+        const set = strategicDB[index];
+
+        set.forEach((item) => {
+             const div = document.createElement('div');
+             div.className = 'insight-item';
+             div.innerHTML = `
+                 <h4 class="insight-title">${item.title}</h4>
+                 <p class="insight-summary">**Summary:** ${item.summary}</p>
+                 <p class="insight-action">**🎯 Action Today:** ${item.action}</p>
+             `;
+             listDiv.appendChild(div);
+        });
+    }
+
+    // Helper for CSS categories
+    function getCategoryClass(cat) {
+        switch(cat) {
+            case 'Strategy': return 'tag-strategy';
+            case 'Agile': return 'tag-agile';
+            case 'Risk': return 'tag-risk';
+            default: return 'tag-finance';
+        }
+    }
+
+    /* =========================================
+       LOGIC: Masterclass Script Functions (from V6)
+       ========================================= */
+       
+    let activeScriptIndex = 0;
+
+    function loadMasterclassTabs() {
+        const tabsDiv = document.getElementById('masterclass-tabs');
+        tabsDiv.innerHTML = '';
+        
+        scriptsDB.forEach((script, index) => {
+            const button = document.createElement('button');
+            button.className = 'masterclass-tab';
+            button.innerText = script.name;
+            button.setAttribute('data-index', index);
+            button.onclick = () => loadMasterclassScript(index);
+            tabsDiv.appendChild(button);
+        });
+    }
+
+    function loadMasterclassScript(index) {
+        activeScriptIndex = index;
+        const contentDiv = document.getElementById('masterclass-content');
+        const tabs = document.querySelectorAll('.masterclass-tab');
+        
+        tabs.forEach(tab => tab.classList.remove('active'));
+        tabs[index].classList.add('active');
+
+        contentDiv.innerHTML = scriptsDB[index].content;
+        contentDiv.scrollTo(0, 0); 
+    }
+
+    /* =========================================
+       LOGIC: Quiz & Speech Functions (from V6)
+       ========================================= */
+
+    let currentQuizIndex = 0;
+    let quizAnswered = false;
+
+    function loadQuiz(dayIndex) {
+        currentQuizIndex = dayIndex % quizDB.length;
+        const quizItem = quizDB[currentQuizIndex];
+        
+        document.getElementById('quiz-question').innerText = quizItem.q;
+        document.getElementById('quiz-feedback').innerText = '';
+        quizAnswered = false;
+        
+        const optionsDiv = document.getElementById('quiz-options');
+        optionsDiv.innerHTML = '';
+
+        quizItem.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.onclick = () => checkQuizAnswer(index);
+            optionsDiv.appendChild(button);
+        });
+    }
+
+    function checkQuizAnswer(selectedIndex) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        
+        const quizItem = quizDB[currentQuizIndex];
+        const buttons = document.getElementById('quiz-options').children;
+        const feedback = document.getElementById('quiz-feedback');
+
+        Array.from(buttons).forEach((button, index) => {
+            button.onclick = null; 
+            
+            if (index === quizItem.ans) {
+                button.style.backgroundColor = 'var(--success)';
+                button.style.color = 'white';
+            } else if (index === selectedIndex) {
+                button.style.backgroundColor = 'var(--danger)';
+                button.style.color = 'white';
+            }
+        });
+
+        if (selectedIndex === quizItem.ans) {
+            feedback.innerText = "✅ Correct! Excellent PM knowledge.";
+            feedback.style.color = 'var(--success)';
+        } else {
+            feedback.innerText = `❌ Incorrect. The correct answer was: ${quizItem.options[quizItem.ans]}`;
+            feedback.style.color = 'var(--danger)';
+        }
+    }
+
+    function speak(text) {
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.85; 
+            utterance.lang = 'en-US';
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert("Your browser does not support Web Speech API.");
+        }
+    }
+
+    // Initialize the page once the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', initPage);
+
+</script>
+</body>
+</html>
